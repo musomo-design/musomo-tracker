@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Version 1.6.1</strong>
+  <strong>Version 1.6.2</strong>
 </p>
 
 <p align="center">
@@ -29,6 +29,11 @@
 Musomo Tracker helps you manage clients, projects, and billable time — **free and open source** software, without cloud accounts or paid subscriptions. Work screenshots, PDF/Excel reports, and backups are included. Optional voluntary [Ko-fi support](https://ko-fi.com/musomo) helps fund development. All data stays on your device in a local SQLite database.
 
 **License:** [GNU General Public License v3.0 or later (GPL-3.0-or-later)](LICENSE).
+
+## What's new in 1.6.2
+
+- **Lighter PDF exports** — JPEG compression and image resizing for Time & Billing reports and Work Screenshots PDFs
+- **PDF quality option** — choose **Optimized for viewing** (default) or **Higher quality** on Reports and screenshot PDF export
 
 ## What's new in 1.6.1
 

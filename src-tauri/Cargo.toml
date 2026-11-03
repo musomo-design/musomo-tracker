@@ -1,6 +1,6 @@
 [package]
 name = "musomo-tracker"
-version = "1.6.1"
+version = "1.6.2"
 description = "Musomo Tracker — time tracking & billing"
 authors = ["Musomo"]
 license = "GPL-3.0-or-later"

@@ -536,11 +536,11 @@ window.MusomoProScreenshots = (() => {
     return pages;
   }
 
-  function pdfImageFormat(dataUrl) {
-    const src = String(dataUrl || '');
-    if (src.includes('image/webp')) return 'WEBP';
-    if (src.includes('image/png')) return 'PNG';
-    return 'JPEG';
+  function pdfExportSettings() {
+    return window.MusomoPdfExport?.getSettings?.() || {
+      jpegQuality: 0.72,
+      maxLongEdgePx: 1600
+    };
   }
 
   async function loadPdfImageDataUrl(item) {
@@ -575,7 +575,11 @@ window.MusomoProScreenshots = (() => {
     const imgMaxH = y + cellH - imgTop - 2;
     const imgMaxW = cellW - 4;
     try {
-      const dataUrl = await loadPdfImageDataUrl(item);
+      const rawUrl = await loadPdfImageDataUrl(item);
+      const settings = pdfExportSettings();
+      const dataUrl = window.MusomoPdfExport
+        ? await window.MusomoPdfExport.optimizeDataUrlForPdf(rawUrl, settings)
+        : rawUrl;
       const img = await new Promise((resolve, reject) => {
         const image = new Image();
         image.onload = () => resolve(image);
@@ -585,7 +589,7 @@ window.MusomoProScreenshots = (() => {
       const scale = Math.min(imgMaxW / img.width, imgMaxH / img.height, 1);
       pdf.addImage(
         dataUrl,
-        pdfImageFormat(dataUrl),
+        'JPEG',
         x + 2,
         imgTop,
         img.width * scale,
@@ -697,6 +701,14 @@ window.MusomoProScreenshots = (() => {
               <option value="4">4</option>
             </select>
           </div>
+          <div class="field field--pdf-export-mode">
+            <label for="pdfExportModeScreens">${escapeHtml(tr('pdfExportQuality'))}</label>
+            <select id="pdfExportModeScreens">
+              <option value="optimized">${escapeHtml(tr('pdfExportOptimized'))}</option>
+              <option value="high">${escapeHtml(tr('pdfExportHigh'))}</option>
+            </select>
+            <p class="hint">${escapeHtml(tr('pdfExportQualityHint'))}</p>
+          </div>
           <div class="pro-screens-modal__actions pro-pdf-modal__actions">
             <button type="button" class="btn" data-action="cancel">${escapeHtml(tr('cancel'))}</button>
             <button type="button" class="btn btn-primary" data-action="export">${escapeHtml(tr('proScreensExportPdf'))}</button>
@@ -709,6 +721,13 @@ window.MusomoProScreenshots = (() => {
         state.pageLayouts = {};
         renderPreview();
       });
+      const modeSelect = overlay.querySelector('#pdfExportModeScreens');
+      if (modeSelect && window.MusomoPdfExport) {
+        modeSelect.value = window.MusomoPdfExport.getMode();
+        modeSelect.addEventListener('change', () => {
+          window.MusomoPdfExport.setMode(modeSelect.value);
+        });
+      }
       renderPreview();
       overlay.querySelector('[data-action="cancel"]')?.addEventListener('click', () => {
         overlay.remove();
@@ -1471,7 +1490,7 @@ window.MusomoProScreenshots = (() => {
     if (!config) return;
     const pages = paginatePdfItems(list, config.defaultPerPage, config.pageLayouts);
     const JsPdfCtor = await d().loadJsPdf?.();
-    const pdf = new JsPdfCtor({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    const pdf = new JsPdfCtor({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
     const margin = 14;
     for (let i = 0; i < pages.length; i += 1) {
       if (i > 0) pdf.addPage();

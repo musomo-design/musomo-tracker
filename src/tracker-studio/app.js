@@ -6710,6 +6710,35 @@ function loadHtml2Canvas() {
   });
 }
 
+function pdfExportSettings() {
+  return window.MusomoPdfExport?.getSettings?.() || {
+    reportCanvasScale: 1.25,
+    jpegQuality: 0.72,
+    maxLongEdgePx: 1600
+  };
+}
+
+function bindPdfExportModeSelect(root) {
+  const select = root?.querySelector('#pdfExportMode');
+  if (!select || !window.MusomoPdfExport) return;
+  select.value = window.MusomoPdfExport.getMode();
+  select.addEventListener('change', () => {
+    window.MusomoPdfExport.setMode(select.value);
+  });
+}
+
+function pdfExportModeFieldHtml() {
+  return `
+        <div class="field field--pdf-export-mode">
+          <label for="pdfExportMode">${tr('pdfExportQuality')}</label>
+          <select id="pdfExportMode" aria-label="${escapeHtml(tr('pdfExportQuality'))}">
+            <option value="optimized">${escapeHtml(tr('pdfExportOptimized'))}</option>
+            <option value="high">${escapeHtml(tr('pdfExportHigh'))}</option>
+          </select>
+          <p class="hint">${escapeHtml(tr('pdfExportQualityHint'))}</p>
+        </div>`;
+}
+
 /** PDF from the live HTML preview — one A4 landscape page per report sheet. */
 async function exportReportPdf(opts = {}) {
   const openAfter = opts.openAfter !== false;
@@ -6721,12 +6750,14 @@ async function exportReportPdf(opts = {}) {
 
   const html2canvas = await loadHtml2Canvas();
   const JsPdfCtor = await loadJsPdf();
+  const pdfSettings = pdfExportSettings();
   const pdf = new JsPdfCtor({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
   const pageW = pdf.internal.pageSize.getWidth();
   const pageH = pdf.internal.pageSize.getHeight();
   const margin = 8;
   const usableW = pageW - margin * 2;
   const usableH = pageH - margin * 2;
+  const canvasScale = pdfSettings.reportCanvasScale ?? 1.25;
 
   try {
     for (let i = 0; i < pages.length; i += 1) {
@@ -6734,7 +6765,7 @@ async function exportReportPdf(opts = {}) {
       const prev = prepareReportPageForCapture(el);
       try {
         const canvas = await html2canvas(el, {
-          scale: 2,
+          scale: canvasScale,
           backgroundColor: '#ffffff',
           useCORS: true,
           logging: false,
@@ -6744,8 +6775,10 @@ async function exportReportPdf(opts = {}) {
           windowHeight: REPORT_PAGE_HEIGHT_PX
         });
         if (i > 0) pdf.addPage('a4', 'landscape');
-        const imgData = canvas.toDataURL('image/png');
-        pdf.addImage(imgData, 'PNG', margin, margin, usableW, usableH, undefined, 'FAST');
+        const imgData = window.MusomoPdfExport
+          ? await window.MusomoPdfExport.canvasToJpegDataUrl(canvas, pdfSettings)
+          : canvas.toDataURL('image/jpeg', 0.72);
+        pdf.addImage(imgData, 'JPEG', margin, margin, usableW, usableH, undefined, 'FAST');
       } finally {
         restoreReportPageAfterCapture(el, prev);
       }
@@ -6877,6 +6910,7 @@ function renderReports() {
         </div>
         <button type="button" class="btn btn-primary" id="btnGenerateReport">${tr('generatePreview')}</button>
         <p class="report-generate-status" id="reportGenerateStatus" aria-live="polite"></p>
+        ${pdfExportModeFieldHtml()}
         <div class="export-bar">
           <button type="button" class="btn" data-export="pdf">${tr('pdf')}</button>
           <button type="button" class="btn" data-export="excel">${tr('excel')}</button>
@@ -6954,6 +6988,7 @@ function renderReports() {
     refreshPreview();
   });
   $('btnGenerateReport')?.addEventListener('click', () => void refreshPreview({ flash: true }));
+  bindPdfExportModeSelect(root);
   refreshPreview();
   root.querySelectorAll('[data-export]').forEach(btn => {
     btn.addEventListener('click', () => {
