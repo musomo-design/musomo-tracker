@@ -14,8 +14,8 @@
 
 <p align="center">
   <strong>Official website:</strong> <a href="https://tracker.musomo.net/">https://tracker.musomo.net/</a><br />
-  <strong>Downloads:</strong> <a href="https://tracker.musomo.net/#download">https://tracker.musomo.net/#download</a>
-  <strong>Tutorial:</strong> <a href="https://www.youtube.com/watch?v=IMVQ1wvMA70&t=471s#youtube"</a>
+  <strong>Downloads:</strong> <a href="https://tracker.musomo.net/#download">https://tracker.musomo.net/#download</a><br />
+  <strong>Tutorial:</strong> <a href="https://www.youtube.com/watch?v=IMVQ1wvMA70&t=471s#youtube">https://www.youtube.com/watch?v=IMVQ1wvMA70&t=477s#youtube</a>
 </p>
 
 <p align="center">
