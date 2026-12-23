@@ -1,35 +1,171 @@
-<p align="center">
-  <img src="docs/images/musomo-tracker-mark.svg" alt="Musomo Tracker" width="72" height="54" />
-</p>
+<div align="center">
 
-<h1 align="center">Musomo Tracker</h1>
+<img src="docs/images/musomo-tracker-mark.svg" alt="Musomo Tracker" width="72" height="54" />
 
-<p align="center">
-  A local-first desktop time tracking and project management app for freelancers and independent professionals.
-</p>
+# Musomo Tracker
 
-<p align="center">
-  <strong>Version 1.6.2</strong>
-</p>
+**Track your time. Know your business.**
 
-<p align="center">
-  <strong>Official website:</strong> <a href="https://tracker.musomo.net/">https://tracker.musomo.net/</a><br />
-  <strong>Downloads:</strong> <a href="https://tracker.musomo.net/#download">https://tracker.musomo.net/#download</a><br />
-  <strong>Tutorial:</strong> <a href="https://www.youtube.com/watch?v=IMVQ1wvMA70&t=471s#youtube">https://www.youtube.com/watch?v=IMVQ1wvMA70&t=477s#youtube</a>
-</p>
+A local-first desktop time tracking and project management app for freelancers and independent professionals.
 
-<p align="center">
-  <a href="https://tracker.musomo.net/">Website</a> ·
-  <a href="https://github.com/musomo-design/musomo-tracker/releases">GitHub Releases</a> ·
-  <a href="https://ko-fi.com/musomo">Support Musomo</a> ·
-  <a href="https://github.com/musomo-design/musomo-tracker">Repository</a>
-</p>
+[Download](#download) · [Video tutorials](#video-tutorials) · [See the app](#see-the-app) · [Product website](https://tracker.musomo.net/)
 
----
+</div>
 
 Musomo Tracker helps you manage clients, projects, and billable time — **free and open source** software, without cloud accounts or paid subscriptions. Work screenshots, PDF/Excel reports, and backups are included. Optional voluntary [Ko-fi support](https://ko-fi.com/musomo) helps fund development. All data stays on your device in a local SQLite database.
 
 **License:** [GNU General Public License v3.0 or later (GPL-3.0-or-later)](LICENSE).
+
+## Download
+
+**Current version: 1.6.2**
+
+- [Download Musomo Tracker for macOS and Windows](https://tracker.musomo.net/#download)
+- [Official GitHub Releases](https://github.com/musomo-design/musomo-tracker/releases)
+
+macOS installers are signed and notarized. Windows installers are unsigned; SmartScreen may show a warning.
+
+## Video tutorials
+
+Watch eleven short, practical tutorials recorded in the current Musomo Tracker interface.
+
+[**Watch the complete playlist on YouTube**](https://www.youtube.com/playlist?list=PLMEEzYMoAflA) · [Illustrated guide](#see-the-app)
+
+### 01. Time tracking for freelancers: studio overview
+
+Monitor clients, projects, deadlines, billable time and quick actions from the dashboard.
+
+[<img src="https://i.ytimg.com/vi/wRVr15HFbCg/maxresdefault.jpg" alt="Watch tutorial 01: Time tracking for freelancers: studio overview" width="960">](https://www.youtube.com/watch?v=wRVr15HFbCg&list=PLMEEzYMoAflA&index=1)
+
+### 02. Set up your creative studio
+
+Configure your studio profile and report branding.
+
+[<img src="https://i.ytimg.com/vi/vlONYubp3pU/maxresdefault.jpg" alt="Watch tutorial 02: Set up your creative studio" width="960">](https://www.youtube.com/watch?v=vlONYubp3pU&list=PLMEEzYMoAflA&index=2)
+
+### 03. Manage your clients
+
+Set up and organize client records for your projects.
+
+[<img src="https://i.ytimg.com/vi/m2bqojwihB8/maxresdefault.jpg" alt="Watch tutorial 03: Manage your clients" width="960">](https://www.youtube.com/watch?v=m2bqojwihB8&list=PLMEEzYMoAflA&index=3)
+
+### 04. Create and manage projects
+
+Create a client project and organize the work to be tracked.
+
+[<img src="https://i.ytimg.com/vi/KREV5T2uL0k/maxresdefault.jpg" alt="Watch tutorial 04: Create and manage projects" width="960">](https://www.youtube.com/watch?v=KREV5T2uL0k&list=PLMEEzYMoAflA&index=4)
+
+### 05. Organize work with the Kanban board
+
+Move tasks through your workflow and review project progress.
+
+[<img src="https://i.ytimg.com/vi/DllLpjHbAMg/maxresdefault.jpg" alt="Watch tutorial 05: Organize work with the Kanban board" width="960">](https://www.youtube.com/watch?v=DllLpjHbAMg&list=PLMEEzYMoAflA&index=5)
+
+### 06. Track billable work time
+
+Select a project, start, pause and stop the timer.
+
+[<img src="https://i.ytimg.com/vi/A0yi4MJHaNA/maxresdefault.jpg" alt="Watch tutorial 06: Track billable work time" width="960">](https://www.youtube.com/watch?v=A0yi4MJHaNA&list=PLMEEzYMoAflA&index=6)
+
+### 07. Mini Timer: capture work screenshots while tracking time
+
+Keep the floating timer active while working in Visual Search, a browser or Illustrator; capture your work and review the images linked to the session.
+
+[<img src="https://i.ytimg.com/vi/naSbfFX1kJ8/maxresdefault.jpg" alt="Watch tutorial 07: Mini Timer: capture work screenshots while tracking time" width="960">](https://www.youtube.com/watch?v=naSbfFX1kJ8&list=PLMEEzYMoAflA&index=7)
+
+### 08. Review and manage work sessions
+
+Find recorded work sessions and manage time entries.
+
+[<img src="https://i.ytimg.com/vi/lJsRRYD82Wo/maxresdefault.jpg" alt="Watch tutorial 08: Review and manage work sessions" width="960">](https://www.youtube.com/watch?v=lJsRRYD82Wo&list=PLMEEzYMoAflA&index=8)
+
+### 09. Organize work screenshots and create PDF reports
+
+Review work images, add notes and create a visual PDF record of your progress.
+
+[<img src="https://i.ytimg.com/vi/9r5uz7c16uM/maxresdefault.jpg" alt="Watch tutorial 09: Organize work screenshots and create PDF reports" width="960">](https://www.youtube.com/watch?v=9r5uz7c16uM&list=PLMEEzYMoAflA&index=9)
+
+### 10. Export time tracking reports to PDF and Excel
+
+Generate time and billing reports and export to PDF or Excel.
+
+[<img src="https://i.ytimg.com/vi/auawOzQJzJ4/maxresdefault.jpg" alt="Watch tutorial 10: Export time tracking reports to PDF and Excel" width="960">](https://www.youtube.com/watch?v=auawOzQJzJ4&list=PLMEEzYMoAflA&index=10)
+
+### 11. Back up your Tracker data
+
+Create a local backup and manage your archive.
+
+[<img src="https://i.ytimg.com/vi/h74zdfgZLZg/maxresdefault.jpg" alt="Watch tutorial 11: Back up your Tracker data" width="960">](https://www.youtube.com/watch?v=h74zdfgZLZg&list=PLMEEzYMoAflA&index=11)
+
+## See the app
+
+### Dashboard
+
+<p align="center">
+  <img src="docs/images/dashboards.png" alt="Musomo Tracker dashboard" width="960" />
+</p>
+
+Overview metrics, upcoming deadlines, recent activity, and quick access to timer and reports.
+
+### Time tracking
+
+<p align="center">
+  <img src="docs/images/timer.png" alt="Musomo Tracker time tracker" width="960" />
+</p>
+
+Live timer with project context, pause/break support, manual entry, and Mini Timer link.
+
+### Sessions
+
+<p align="center">
+  <img src="docs/images/sessions.png" alt="Musomo Tracker sessions" width="960" />
+</p>
+
+View, filter, and edit all time sessions. Set an hourly rate per session and add manual entries.
+
+### Projects
+
+<p align="center">
+  <img src="docs/images/projects.png" alt="Musomo Tracker projects" width="960" />
+</p>
+
+Projects linked to clients with status, progress, deadlines, and detail views.
+
+### Reports
+
+<p align="center">
+  <img src="docs/images/reports.png" alt="Musomo Tracker reports" width="960" />
+</p>
+
+Time & Billing reports with filters. Export **PDF** or **Excel**. On macOS, Send Report opens Mail with the attachment — nothing is sent until you confirm.
+
+### Mini Timer
+
+<p align="center">
+  <img src="docs/images/mini-timer.png" alt="Musomo Tracker Mini Timer" width="480" />
+</p>
+
+Always-on-top window for tracking time while working in other apps. Stays in sync with the main application. On macOS you can capture screenshots from the mini window while the main app stays minimized.
+
+### Work Screenshots
+
+Capture **full screen** or the **active window** during tracked work. Screenshots appear in a dedicated gallery with filters, notes, and links to clients, projects, and sessions. Export a separate screenshots PDF or include references in Excel reports. Backups and archive restore can include screenshot files stored locally alongside your database.
+
+On macOS, grant **Screen Recording** for Musomo Tracker in **System Settings → Privacy & Security** when prompted.
+
+
+## Main features
+
+- **Clients** — contact details, hourly rates, currencies, archive & favorites
+- **Projects** — status, deadlines, progress, detail view with tasks
+- **Board** — kanban columns with drag-and-drop
+- **Time Tracker** — Start, Pause, Stop with break tracking
+- **Mini Timer** — compact always-on-top window synced with the main app (capture shortcuts on macOS)
+- **Work Screenshots** — document work visually: capture, gallery, filters, notes, link to sessions, separate screenshots PDF, Excel ZIP references; included in backup/restore when present
+- **Sessions management** — filter, edit, duplicate, move; hourly rate per session
+- **Reports PDF / Excel** — Time & Billing reports with HTML preview and export
+- **Local-first / SQLite** — no server, no account required
+- **Privacy** — data stored locally; no analytics or telemetry ([PRIVACY.md](PRIVACY.md))
 
 ## What's new in 1.6.2
 
@@ -83,75 +219,6 @@ Musomo Tracker helps you manage clients, projects, and billable time — **free 
 - **Multi-page reports** — PDF export with header/footer on every page, custom notes, date format (EU/US)
 - **Smarter close flow** — save, save paused, or discard when closing with an active timer
 - **Sessions & UI polish** — table styling, project detail views, timer panel actions
-
-## Main features
-
-- **Clients** — contact details, hourly rates, currencies, archive & favorites
-- **Projects** — status, deadlines, progress, detail view with tasks
-- **Board** — kanban columns with drag-and-drop
-- **Time Tracker** — Start, Pause, Stop with break tracking
-- **Mini Timer** — compact always-on-top window synced with the main app (capture shortcuts on macOS)
-- **Work Screenshots** — document work visually: capture, gallery, filters, notes, link to sessions, separate screenshots PDF, Excel ZIP references; included in backup/restore when present
-- **Sessions management** — filter, edit, duplicate, move; hourly rate per session
-- **Reports PDF / Excel** — Time & Billing reports with HTML preview and export
-- **Local-first / SQLite** — no server, no account required
-- **Privacy** — data stored locally; no analytics or telemetry ([PRIVACY.md](PRIVACY.md))
-
-## Dashboard
-
-<p align="center">
-  <img src="docs/images/dashboards.png" alt="Musomo Tracker dashboard" width="900" />
-</p>
-
-Overview metrics, upcoming deadlines, recent activity, and quick access to timer and reports.
-
-## Time tracking
-
-<p align="center">
-  <img src="docs/images/timer.png" alt="Musomo Tracker time tracker" width="900" />
-</p>
-
-Live timer with project context, pause/break support, manual entry, and Mini Timer link.
-
-## Sessions
-
-<p align="center">
-  <img src="docs/images/sessions.png" alt="Musomo Tracker sessions" width="900" />
-</p>
-
-View, filter, and edit all time sessions. Set an hourly rate per session and add manual entries.
-
-## Projects
-
-<p align="center">
-  <img src="docs/images/projects.png" alt="Musomo Tracker projects" width="900" />
-</p>
-
-Projects linked to clients with status, progress, deadlines, and detail views.
-
-## Reports
-
-<p align="center">
-  <img src="docs/images/reports.png" alt="Musomo Tracker reports" width="900" />
-</p>
-
-Time & Billing reports with filters. Export **PDF** or **Excel**. On macOS, Send Report opens Mail with the attachment — nothing is sent until you confirm.
-
-## Mini Timer
-
-<p align="center">
-  <img src="docs/images/mini-timer.png" alt="Musomo Tracker Mini Timer" width="480" />
-</p>
-
-Always-on-top window for tracking time while working in other apps. Stays in sync with the main application. On macOS you can capture screenshots from the mini window while the main app stays minimized.
-
-## Work Screenshots
-
-Capture **full screen** or the **active window** during tracked work. Screenshots appear in a dedicated gallery with filters, notes, and links to clients, projects, and sessions. Export a separate screenshots PDF or include references in Excel reports. Backups and archive restore can include screenshot files stored locally alongside your database.
-
-On macOS, grant **Screen Recording** for Musomo Tracker in **System Settings → Privacy & Security** when prompted.
-
----
 
 ## Platforms
 
