@@ -343,6 +343,12 @@ fn minimize_main_window(app: &tauri::AppHandle) {
     }
 }
 
+/// Brief async yield so WebView2 can process messages before/after creating a new webview (Windows).
+#[cfg(target_os = "windows")]
+async fn defer_webview_pump() {
+    tokio::time::sleep(std::time::Duration::from_millis(1)).await;
+}
+
 /// Minimize main only after the mini window is actually visible (avoids losing the UI on failed opens).
 fn minimize_main_when_mini_ready(
     app: &tauri::AppHandle,
@@ -460,7 +466,7 @@ async fn open_tracker_mini_window(app: &tauri::AppHandle) -> Result<(), String> 
     // WebView2 on Windows can deadlock if a new webview is created from a synchronous invoke handler.
     #[cfg(target_os = "windows")]
     {
-        tauri::async_runtime::yield_now().await;
+        defer_webview_pump().await;
     }
 
     let window = WebviewWindowBuilder::new(
@@ -486,7 +492,7 @@ async fn open_tracker_mini_window(app: &tauri::AppHandle) -> Result<(), String> 
 
     #[cfg(target_os = "windows")]
     {
-        tauri::async_runtime::yield_now().await;
+        defer_webview_pump().await;
     }
 
     minimize_main_when_mini_ready(app, &window)?;

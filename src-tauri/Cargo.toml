@@ -24,3 +24,4 @@ image = { version = "0.25", default-features = false, features = ["png", "webp",
 base64 = "0.22"
 rusqlite = { version = "0.32", features = ["bundled"] }
 xcap = "0.9.8"
+tokio = { version = "1", features = ["time"] }
