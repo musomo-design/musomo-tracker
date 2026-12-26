@@ -2416,7 +2416,7 @@ dependencies = [
 
 [[package]]
 name = "musomo-tracker"
-version = "1.6.2"
+version = "1.6.3"
 dependencies = [
  "base64 0.22.1",
  "dirs",
@@ -2427,6 +2427,7 @@ dependencies = [
  "tauri",
  "tauri-build",
  "tauri-plugin-dialog",
+ "tokio",
  "xcap",
 ]
 
