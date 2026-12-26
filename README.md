@@ -18,7 +18,7 @@ Musomo Tracker helps you manage clients, projects, and billable time — **free 
 
 ## Download
 
-**Current version: 1.6.2**
+**Current version: 1.6.3**
 
 - [Download Musomo Tracker for macOS and Windows](https://tracker.musomo.net/#download)
 - [Official GitHub Releases](https://github.com/musomo-design/musomo-tracker/releases)
@@ -167,6 +167,11 @@ On macOS, grant **Screen Recording** for Musomo Tracker in **System Settings →
 - **Local-first / SQLite** — no server, no account required
 - **Privacy** — data stored locally; no analytics or telemetry ([PRIVACY.md](PRIVACY.md))
 
+## What's new in 1.6.3
+
+- **Windows Mini Timer** — reliable mini window on Windows 10 x64 (async webview creation; main window minimizes only when the mini is visible)
+- **Direct Stop saves time** — Start → Stop without Pause now records the full elapsed session (Windows and macOS)
+
 ## What's new in 1.6.2
 
 - **Lighter PDF exports** — JPEG compression and image resizing for Time & Billing reports and Work Screenshots PDFs
@@ -285,7 +290,7 @@ Release artifacts can be staged with:
 
 ```bash
 bash scripts/stage-dist.sh
-# Output: dist/v1.6.1/
+# Output: dist/v1.6.3/
 ```
 
 Signed and notarized macOS builds run via GitHub Actions (`.github/workflows/macos-build-notarize.yml`).
