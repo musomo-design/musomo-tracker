@@ -4016,6 +4016,7 @@ function stopTimer(reset = true) {
   if (stopTimerInFlight) return stopTimerInFlight;
   stopTimerInFlight = (async () => {
     try {
+      freezeLiveTimer();
       state.timerRunning = false;
       stopTick();
       await saveCurrentSession();

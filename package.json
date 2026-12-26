@@ -1,7 +1,7 @@
 {
   "name": "musomo-tracker",
   "private": true,
-  "version": "1.6.2",
+  "version": "1.6.3",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
@@ -15,7 +15,7 @@
     "build": "tauri build",
     "stage-dist": "bash scripts/stage-dist.sh",
     "test": "cargo test --manifest-path src-tauri/Cargo.toml",
-    "test:js": "node --test tests/pro-screenshots.test.mjs"
+    "test:js": "node --test tests/pro-screenshots.test.mjs tests/timer-stop.test.mjs"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2"

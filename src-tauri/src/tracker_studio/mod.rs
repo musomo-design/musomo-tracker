@@ -56,8 +56,8 @@ pub fn open_tracker_studio(app: tauri::AppHandle) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub fn open_tracker_mini(app: tauri::AppHandle) -> Result<(), String> {
-    open_tracker_mini_window(&app)
+pub async fn open_tracker_mini(app: tauri::AppHandle) -> Result<(), String> {
+    open_tracker_mini_window(&app).await
 }
 
 #[tauri::command]
@@ -343,6 +343,17 @@ fn minimize_main_window(app: &tauri::AppHandle) {
     }
 }
 
+/// Minimize main only after the mini window is actually visible (avoids losing the UI on failed opens).
+fn minimize_main_when_mini_ready(
+    app: &tauri::AppHandle,
+    mini: &tauri::WebviewWindow,
+) -> Result<(), String> {
+    if mini.is_visible().map_err(|e| e.to_string())? {
+        minimize_main_window(app);
+    }
+    Ok(())
+}
+
 fn set_mini_default_size(window: &tauri::WebviewWindow) {
     let _ = window.set_size(tauri::LogicalSize::new(MINI_DEFAULT_W, MINI_DEFAULT_H));
 }
@@ -431,7 +442,7 @@ fn attach_mini_window_handlers(window: &tauri::WebviewWindow) {
     });
 }
 
-fn open_tracker_mini_window(app: &tauri::AppHandle) -> Result<(), String> {
+async fn open_tracker_mini_window(app: &tauri::AppHandle) -> Result<(), String> {
     use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
 
     if let Some(window) = app.get_webview_window(MINI_LABEL) {
@@ -442,8 +453,14 @@ fn open_tracker_mini_window(app: &tauri::AppHandle) -> Result<(), String> {
         window.show().map_err(|e| e.to_string())?;
         window.set_focus().map_err(|e| e.to_string())?;
         let _ = window.set_always_on_top(true);
-        minimize_main_window(app);
+        minimize_main_when_mini_ready(app, &window)?;
         return Ok(());
+    }
+
+    // WebView2 on Windows can deadlock if a new webview is created from a synchronous invoke handler.
+    #[cfg(target_os = "windows")]
+    {
+        tauri::async_runtime::yield_now().await;
     }
 
     let window = WebviewWindowBuilder::new(
@@ -457,10 +474,21 @@ fn open_tracker_mini_window(app: &tauri::AppHandle) -> Result<(), String> {
     .resizable(true)
     .maximizable(false)
     .always_on_top(true)
+    .visible(false)
     .build()
     .map_err(|e| e.to_string())?;
 
     attach_mini_window_handlers(&window);
-    minimize_main_window(app);
+
+    window.show().map_err(|e| e.to_string())?;
+    window.set_focus().map_err(|e| e.to_string())?;
+    let _ = window.set_always_on_top(true);
+
+    #[cfg(target_os = "windows")]
+    {
+        tauri::async_runtime::yield_now().await;
+    }
+
+    minimize_main_when_mini_ready(app, &window)?;
     Ok(())
 }
