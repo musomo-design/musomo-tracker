@@ -32,7 +32,7 @@ jobs:
   macos-aarch64:
     name: macOS Apple Silicon (aarch64)
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'aarch64' }}
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 90
     concurrency:
       group: macos-build-${{ github.ref }}-aarch64
@@ -106,7 +106,7 @@ jobs:
   macos-x86_64:
     name: macOS Intel (x86_64)
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'x86_64' }}
-    runs-on: macos-14
+    runs-on: macos-15-intel
     timeout-minutes: 90
     concurrency:
       group: macos-build-${{ github.ref }}-x86_64
